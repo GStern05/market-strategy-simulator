@@ -4,9 +4,9 @@ import pytest
 
 from market_robustness.simulation.monte_carlo import (
     returns_to_prices,
-    run_monte_carlo_simulation_serial,
     run_monte_carlo_simulation_parallel,
-    run_single_simulation
+    run_monte_carlo_simulation_serial,
+    run_single_simulation,
 )
 from market_robustness.strategy.moving_average import MovingAverageStrategy
 
