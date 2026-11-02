@@ -20,8 +20,8 @@ END_DATE = "2025-01-01"
 INITIAL_CAPITAL = 10_000
 BLOCK_SIZE = 20
 
-SIMULATION_COUNTS = [100]
-# SIMULATION_COUNTS = [100, 500, 1000, 5000, 10000]
+
+SIMULATION_COUNTS = [100, 500, 1000, 5000, 10000]
 WORKER_COUNTS = [1, 2, 4, 8]
 N_REPEATS = 3
 
@@ -77,10 +77,10 @@ def main() -> None:
                     f"repeat={repeat} {runtime:.2f}s"
                 )
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    df = pd.DataFrame(rows)
-    df.to_csv(OUTPUT_PATH, index=False)
-    print(f"Saved {len(df)} rows to {OUTPUT_PATH}")
+        OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        df = pd.DataFrame(rows)
+        df.to_csv(OUTPUT_PATH, index=False)
+        print(f"Saved {len(df)} rows to {OUTPUT_PATH}")
 
 
 
