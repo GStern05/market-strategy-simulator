@@ -25,4 +25,4 @@ comparison_serial["efficiency"] = (
     comparison_serial["speedup"] / comparison_serial["n_workers"]
 )
 
-print(comparison_serial)
+comparison_serial.to_csv("results/benchmark_summary.csv", index=False)

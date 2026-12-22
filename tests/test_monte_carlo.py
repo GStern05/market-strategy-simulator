@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from market_robustness.simulation.analysis import simulations_to_dataframe
 from market_robustness.simulation.monte_carlo import (
     returns_to_prices,
     run_monte_carlo_simulation_parallel,
@@ -142,3 +143,22 @@ def test_run_monte_carlo_simulation_produces_varying_results_serial(sample_retur
     )
     cumulative_returns = [r["cumulative_return"] for r in results]
     assert len(set(cumulative_returns)) > 1
+
+def test_serial_and_parallel_give_identical_results(sample_returns, sample_strategy):
+    block_size = 5
+    n_simulations = 10
+    initial_capital = 10_000
+    n_workers = 2
+
+    serial = run_monte_carlo_simulation_serial(
+        sample_returns, block_size, n_simulations, sample_strategy, initial_capital
+    )
+    parallel = run_monte_carlo_simulation_parallel(
+        sample_returns, block_size, n_simulations, sample_strategy, initial_capital, n_workers
+    )
+
+    pd.testing.assert_frame_equal(
+        simulations_to_dataframe(serial),
+        simulations_to_dataframe(parallel),
+        check_exact=True,
+    )
