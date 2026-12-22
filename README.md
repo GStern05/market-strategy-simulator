@@ -37,5 +37,5 @@ pytest -v
 - [x] Block-bootstrap generation of simulated market histories
 - [x] Trading strategy interface and example strategies
 - [x] Backtesting engine and performance metrics (returns, drawdowns, Sharpe ratio)
-- [ ] Parallelising simulations for performance
-- [ ] Results visualisation
+- [x] Parallelising simulations for performance
+- [x] Results visualisation
