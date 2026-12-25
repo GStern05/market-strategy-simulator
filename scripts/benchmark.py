@@ -27,11 +27,10 @@ N_REPEATS = 3
 
 OUTPUT_PATH = Path("results/benchmark_results.csv")
 
-
 def main() -> None:
     # loaded once so download time isn't included in any measurement
     price_data = load_price_data(TICKER, START_DATE, END_DATE)
-    returns = calculate_returns(price_data)
+    returns = calculate_returns(price_data).dropna()
     strategy = MovingAverageStrategy(short_window=20, long_window=50)
 
     rows: list[dict[str, Any]] = []
