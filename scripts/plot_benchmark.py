@@ -10,7 +10,6 @@ fig, ax = plt.subplots()
 
 # this loops over each sub-table for each n_simulations value
 for n_sims, group in parallel.groupby("n_simulations"):
-    print(group["speedup"])
     ax.plot(group["n_workers"], group["speedup"], marker="o", label=f"{n_sims} simulations")
 
 # perfect scaling, for comparison
