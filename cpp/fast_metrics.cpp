@@ -37,9 +37,19 @@ int count_trades(py::array_t<double> positions) {
     return count;
 } 
 
+double total_return(py::array_t<double> returns) {
+    auto ret = returns.unchecked<1>();
+    double growth{1.0};
+    for (int i{0}; i < returns.size(); ++i){
+        growth = growth*(1+ ret(i));
+    }
+    return growth -1;
+}
+
 PYBIND11_MODULE(fast_metrics, m) {
     m.def("add", &add);
     m.def("count_days", &count_days);
     m.def("count_active_days", &count_active_days);
     m.def("count_trades", &count_trades);
+    m.def("total_return",&total_return);
 }
