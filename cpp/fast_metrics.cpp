@@ -24,8 +24,22 @@ int count_active_days(py::array_t<double> positions) {
     return count;
 }
 
+int count_trades(py::array_t<double> positions) {
+    auto pos = positions.unchecked<1>();
+    double previous{0.0};
+    int count{0};
+    for (int i{0}; i<positions.size(); ++i){
+        if (pos(i) != previous && pos(i) != 0){
+            ++count;
+        }
+        previous = pos(i);
+    }
+    return count;
+} 
+
 PYBIND11_MODULE(fast_metrics, m) {
     m.def("add", &add);
     m.def("count_days", &count_days);
     m.def("count_active_days", &count_active_days);
+    m.def("count_trades", &count_trades);
 }
